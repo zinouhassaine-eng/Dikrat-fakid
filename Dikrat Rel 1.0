@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mémorial</title>
+</head>
+<body>
+
+<h1>Mémorial</h1>
+
+<h2>Créer une fiche</h2>
+<input id="name" placeholder="Nom du défunt">
+<button onclick="createProfile()">Créer</button>
+
+<h2>Profils</h2>
+<div id="profiles"></div>
+
+<script>
+let profiles = [];
+
+function createProfile() {
+  const name = document.getElementById('name').value;
+  profiles.push({ name, messages: [] });
+  displayProfiles();
+}
+
+function addMessage(index) {
+  const msg = prompt("Votre hommage :");
+  if(msg) {
+    profiles[index].messages.push(msg);
+    displayProfiles();
+  }
+}
+
+function displayProfiles() {
+  const container = document.getElementById('profiles');
+  container.innerHTML = '';
+
+  profiles.forEach((p, i) => {
+    let html = <h3>${p.name}</h3>;
+    html += <button onclick="addMessage(${i})">Ajouter hommage</button>;
+    html += "<ul>";
+    p.messages.forEach(m => {
+      html += <li>${m}</li>;
+    });
+    html += "</ul>";
+    container.innerHTML += html;
+  });
+}
+</script>
+
+</body>
+</html>
